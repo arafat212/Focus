@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video with Sound Autoplay</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+      cursor: pointer; /* জানানোর জন্য যে ক্লিক করলে সাউন্ড আসবে */
+    }
+
+    .video-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .video-wrapper video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+    /* সাউন্ড অন করতে ক্লিক করার মেসেজ */
+    .click-message {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 16px 35px;
+      border-radius: 60px;
+      font-size: 18px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      animation: pulse 2s infinite ease-in-out;
+      pointer-events: none;
+      letter-spacing: 0.5px;
+    }
+
+    .click-message i {
+      margin-right: 10px;
+    }
+
+    @keyframes pulse {
+      0% {
+        opacity: 0.7;
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.04);
+      }
+      100% {
+        opacity: 0.7;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    /* মেসেজটি ফেড আউট হওয়ার অ্যানিমেশন */
+    .click-message.hide {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.9);
+      transition: all 0.6s ease;
+      pointer-events: none;
+    }
+
+    /* ছোট স্ক্রিনের জন্য */
+    @media (max-width: 600px) {
+      .click-message {
+        font-size: 14px;
+        padding: 12px 20px;
+        bottom: 30px;
+        width: 80%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Video Background -->
+  <div class="video-wrapper">
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4">
+      আপনার ব্রাউজার ভিডিও সাপোর্ট করে না।
+    </video>
+  </div>
+
+  <!-- ক্লিক মেসেজ -->
+  <div class="click-message" id="clickMessage">
+    <i>🔊</i> ভিডিও সাউন্ড চালু করতে যেকোনো জায়গায় ক্লিক করুন
+  </div>
+
+  <script>
+    const video = document.getElementById('bgVideo');
+    const message = document.getElementById('clickMessage');
+
+    // পুরো পেজে ক্লিক করলেই সাউন্ড চালু হবে
+    document.body.addEventListener('click', function() {
+      if (video.muted) {
+        video.muted = false; // সাউন্ড চালু
+        message.classList.add('hide'); // মেসেজ লুকান
+
+        // 2 সেকেন্ড পর মেসেজ পুরোপুরি রিমুভ
+        setTimeout(() => {
+          message.style.display = 'none';
+        }, 800);
+
+        console.log('🔊 সাউন্ড চালু হয়েছে!');
+      }
+    });
+
+    // ভিডিও লোড হলে কনসোলে মেসেজ
+    video.addEventListener('loadeddata', function() {
+      console.log('✅ ভিডিও লোড হয়েছে। সাউন্ড চালু করতে ক্লিক করুন।');
+    });
+  </script>
+</body>
+</html>
